@@ -297,8 +297,10 @@
             border: 2px dashed var(--glass-edge-a); border-radius: 22px;
             color: var(--text-main); font-size: .9rem;
         }
-        .logo-area.empty img { display: none; }
-        .logo-area.empty .logo-placeholder { display: grid; }
+        .logo-slot { display: flex; justify-content: center; width: 100%; }
+        [data-theme="light"] .logo-slot.for-dark, [data-theme="dark"] .logo-slot.for-light { display: none; }
+        .logo-slot.empty img { display: none; }
+        .logo-slot.empty .logo-placeholder { display: grid; }
 
         /* ================= THEME TOGGLE ================= */
         .theme-toggle {
@@ -618,10 +620,16 @@
     <span class="knob"><i class="fa-solid fa-circle-half-stroke"></i></span>
 </button>
 
-<!-- พื้นที่โลโก้: วางไฟล์ logo.png ไว้โฟลเดอร์เดียวกับ index.html หรือแก้ค่า src -->
+<!-- พื้นที่โลโก้: logo1.png = ธีมสว่าง, logo2.png = ธีมมืด (วางไว้โฟลเดอร์เดียวกับ index.html) -->
 <header class="logo-area">
-    <img src="logo.png" alt="โลโก้" onerror="this.parentElement.classList.add('empty')">
-    <div class="logo-placeholder">พื้นที่สำหรับโลโก้</div>
+    <div class="logo-slot for-light">
+        <img src="logo1.png" alt="โลโก้" onerror="this.parentElement.classList.add('empty')">
+        <div class="logo-placeholder">พื้นที่สำหรับโลโก้ (logo1)</div>
+    </div>
+    <div class="logo-slot for-dark">
+        <img src="logo2.png" alt="โลโก้" onerror="this.parentElement.classList.add('empty')">
+        <div class="logo-placeholder">พื้นที่สำหรับโลโก้ (logo2)</div>
+    </div>
 </header>
 
 <main class="container">
